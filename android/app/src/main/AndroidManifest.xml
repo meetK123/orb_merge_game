@@ -29,10 +29,9 @@
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
-        <!-- TODO: Replace with your real AdMob Android App ID before Play Store release -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713"/>
+            android:value="ca-app-pub-5404544632680501~2461053825"/>
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />

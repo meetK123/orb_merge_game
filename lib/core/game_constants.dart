@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 /// Central configuration for physics world, gameplay tuning, ads, and IAP.
 class GameConstants {
   GameConstants._();
@@ -37,25 +39,31 @@ class GameConstants {
   // In-App Purchase Product IDs (configure matching IDs in Play Console & App Store Connect)
   static const String removeAdsProductId = 'orb_merge_remove_ads';
 
-  // Google Mobile Ads official TEST Ad Unit IDs.
-  // TODO: Replace with your real AdMob Ad Unit IDs before publishing.
+  // Uses Google official test ads in debug builds to protect your AdMob account,
+  // and your live production Ad Unit IDs in release builds.
   static String get bannerAdUnitId {
     if (Platform.isAndroid) {
-      return 'ca-app-pub-3940256099942544/6300978111';
+      return kDebugMode
+          ? 'ca-app-pub-3940256099942544/6300978111'
+          : 'ca-app-pub-5404544632680501/1934440212';
     }
     return 'ca-app-pub-3940256099942544/2934735716';
   }
 
   static String get interstitialAdUnitId {
     if (Platform.isAndroid) {
-      return 'ca-app-pub-3940256099942544/1033173712';
+      return kDebugMode
+          ? 'ca-app-pub-3940256099942544/1033173712'
+          : 'ca-app-pub-5404544632680501/7010847936';
     }
     return 'ca-app-pub-3940256099942544/4411468910';
   }
 
   static String get rewardedAdUnitId {
     if (Platform.isAndroid) {
-      return 'ca-app-pub-3940256099942544/5224354917';
+      return kDebugMode
+          ? 'ca-app-pub-3940256099942544/5224354917'
+          : 'ca-app-pub-5404544632680501/3839770019';
     }
     return 'ca-app-pub-3940256099942544/1712485313';
   }
