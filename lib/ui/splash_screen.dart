@@ -47,7 +47,10 @@ class _SplashScreenState extends State<SplashScreen>
     final adService = AdService(storage);
     final purchaseService = PurchaseService(storage);
 
-    unawaited(adService.init());
+    await adService.init().timeout(
+      const Duration(milliseconds: 1500),
+      onTimeout: () {},
+    );
     unawaited(purchaseService.init());
 
     await Future<void>.delayed(const Duration(milliseconds: 550));

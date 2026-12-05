@@ -168,6 +168,8 @@ class BannerAdSlot extends StatefulWidget {
 class _BannerAdSlotState extends State<BannerAdSlot> {
   BannerAd? _bannerAd;
   bool _isLoaded = false;
+  int _retryCount = 0;
+  String? _debugStatus;
 
   @override
   void initState() {
@@ -188,17 +190,43 @@ class _BannerAdSlotState extends State<BannerAdSlot> {
     if (widget.storage.adsRemoved || !widget.adService.isSupportedPlatform) {
       return;
     }
+    if (kDebugMode) {
+      _debugStatus = 'Loading test banner...';
+    }
     _bannerAd = BannerAd(
       adUnitId: GameConstants.bannerAdUnitId,
       size: AdSize.banner,
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (_) {
-          if (mounted) setState(() => _isLoaded = true);
+          _retryCount = 0;
+          if (mounted) {
+            setState(() {
+              _isLoaded = true;
+              _debugStatus = null;
+            });
+          }
         },
         onAdFailedToLoad: (ad, error) {
           ad.dispose();
           _bannerAd = null;
+          debugPrint('Banner load failed: ${error.code} ${error.message}');
+          if (mounted) {
+            setState(() {
+              _isLoaded = false;
+              if (kDebugMode) {
+                _debugStatus = 'Test ad unavailable (${error.message})';
+              }
+            });
+          }
+          if (_retryCount < 3) {
+            _retryCount++;
+            Future<void>.delayed(const Duration(seconds: 4), () {
+              if (mounted && !_isLoaded && !widget.storage.adsRemoved) {
+                _loadBannerIfNeeded();
+              }
+            });
+          }
         },
       ),
     )..load();
@@ -213,16 +241,39 @@ class _BannerAdSlotState extends State<BannerAdSlot> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.storage.adsRemoved || !_isLoaded || _bannerAd == null) {
+    if (widget.storage.adsRemoved) {
       return const SizedBox(height: 8);
     }
-    return SafeArea(
-      top: false,
-      child: SizedBox(
-        width: _bannerAd!.size.width.toDouble(),
-        height: _bannerAd!.size.height.toDouble(),
-        child: AdWidget(ad: _bannerAd!),
-      ),
-    );
+    if (_isLoaded && _bannerAd != null) {
+      return SafeArea(
+        top: false,
+        child: SizedBox(
+          width: _bannerAd!.size.width.toDouble(),
+          height: _bannerAd!.size.height.toDouble(),
+          child: AdWidget(ad: _bannerAd!),
+        ),
+      );
+    }
+    if (kDebugMode && _debugStatus != null) {
+      return SafeArea(
+        top: false,
+        child: Container(
+          height: 36,
+          width: double.infinity,
+          color: const Color(0xFF0E1329),
+          alignment: Alignment.center,
+          child: Text(
+            _debugStatus!,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 10,
+              color: Colors.white.withValues(alpha: 0.55),
+            ),
+          ),
+        ),
+      );
+    }
+    return const SizedBox(height: 8);
   }
 }
