@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -6,6 +8,7 @@ import '../services/ad_service.dart';
 import '../services/audio_service.dart';
 import '../services/purchase_service.dart';
 import '../services/storage_service.dart';
+import '../services/update_service.dart';
 import 'game_screen.dart';
 import 'overlays/how_to_play_overlay.dart';
 import 'overlays/settings_overlay.dart';
@@ -43,6 +46,11 @@ class _HomeScreenState extends State<HomeScreen>
   void initState() {
     super.initState();
     _floatCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2400),
+    )..repeat(reverse: true);
+    unawaited(UpdateService.checkForUpdates());
+  }
       vsync: this,
       duration: const Duration(milliseconds: 2400),
     )..repeat(reverse: true);
