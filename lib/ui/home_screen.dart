@@ -51,10 +51,6 @@ class _HomeScreenState extends State<HomeScreen>
     )..repeat(reverse: true);
     unawaited(UpdateService.checkForUpdates());
   }
-      vsync: this,
-      duration: const Duration(milliseconds: 2400),
-    )..repeat(reverse: true);
-  }
 
   @override
   void dispose() {
