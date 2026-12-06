@@ -39,6 +39,10 @@ class GameConstants {
   // In-App Purchase Product IDs (configure matching IDs in Play Console & App Store Connect)
   static const String removeAdsProductId = 'orb_merge_remove_ads';
 
+  // Hosted Privacy Policy URL (GitHub Pages)
+  static const String privacyPolicyUrl =
+      'https://meetk123.github.io/orb_merge_game/';
+
   // Uses Google official test ads in debug builds to protect your AdMob account,
   // and your live production Ad Unit IDs in release builds.
   static String get bannerAdUnitId {

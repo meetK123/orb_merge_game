@@ -53,18 +53,18 @@ class _SplashScreenState extends State<SplashScreen>
     );
     unawaited(purchaseService.init());
 
-    await Future<void>.delayed(const Duration(milliseconds: 550));
+    await Future<void>.delayed(const Duration(milliseconds: 350));
     if (!mounted) return;
     setState(() {
       _progress = 0.85;
       _statusText = 'Ready to merge!';
     });
 
-    await Future<void>.delayed(const Duration(milliseconds: 350));
+    await Future<void>.delayed(const Duration(milliseconds: 250));
     if (!mounted) return;
     setState(() => _progress = 1.0);
 
-    await Future<void>.delayed(const Duration(milliseconds: 200));
+    await Future<void>.delayed(const Duration(milliseconds: 150));
     if (!mounted) return;
 
     Navigator.of(context).pushReplacement(

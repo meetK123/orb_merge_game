@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/game_constants.dart';
 import '../../services/audio_service.dart';
 import '../../services/purchase_service.dart';
 import '../../services/storage_service.dart';
@@ -153,7 +155,40 @@ class SettingsOverlay extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 12),
+                  TextButton.icon(
+                    onPressed: () async {
+                      audio.playClick();
+                      final uri = Uri.parse(GameConstants.privacyPolicyUrl);
+                      final launched = await launchUrl(
+                        uri,
+                        mode: LaunchMode.externalApplication,
+                      );
+                      if (!launched && context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              'Could not open browser. Visit https://meetk123.github.io/orb_merge_game/',
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                    icon: Icon(
+                      Icons.privacy_tip_outlined,
+                      size: 16,
+                      color: Colors.white.withValues(alpha: 0.7),
+                    ),
+                    label: Text(
+                      'Privacy Policy',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white.withValues(alpha: 0.75),
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ),
                   Text(
                     'Orb Merge • v1.0.0',
                     style: TextStyle(

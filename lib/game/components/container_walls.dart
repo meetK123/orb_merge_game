@@ -68,20 +68,7 @@ class ContainerWalls extends BodyComponent<OrbMergeGame> {
       ).createShader(jarRect.outerRect);
     canvas.drawRRect(jarRect, bgPaint);
 
-    // 2. Subtle vertical glass reflection strip
-    final sheenPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.035);
-    canvas.drawRect(
-      Rect.fromLTRB(
-        GameConstants.jarLeft + 0.22,
-        GameConstants.jarTop + 0.1,
-        GameConstants.jarLeft + 0.55,
-        GameConstants.jarBottom - 0.2,
-      ),
-      sheenPaint,
-    );
-
-    // 3. Jar U-shaped neon glass border
+    // 2. Jar U-shaped neon glass border
     final borderPath = Path()
       ..moveTo(GameConstants.jarLeft, GameConstants.jarTop)
       ..lineTo(GameConstants.jarLeft, GameConstants.jarBottom - 0.3)
